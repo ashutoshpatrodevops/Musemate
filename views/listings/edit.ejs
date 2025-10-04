@@ -1,0 +1,107 @@
+<% layout("/layouts/boilerplate") %>
+<% const categories = [
+  "Art Museums",
+  "History Museums",
+  "Science Museums",
+  "Technology & Innovation Museums",
+  "Biographical Museums",
+  "War & Military Museums",
+  "Fashion & Textile Museums",
+  "Aviation & Aerospace Museums"
+]; %>
+
+<section class="max-w-4xl mx-auto font-medium mt-1 px-6 py-5 bg-white dark:bg-black shadow-xl rounded-xl">
+  <h2 class="text-3xl font-bold mb-8 text-gray-800 dark:text-white">Edit Listing</h2>
+
+  <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" class="space-y-8" enctype="multipart/form-data">
+    
+    <!-- Floating Input Group -->
+    <% function floatingInput(id, label, name, type, value = '', isTextArea = false) { %>
+      <div class="relative z-0 w-full group">
+        <% if (isTextArea) { %>
+          <textarea name="<%= name %>" id="<%= id %>" rows="4" placeholder=" " required
+            class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer resize-none"><%= value %></textarea>
+        <% } else { %>
+          <input type="<%= type %>" name="<%= name %>" id="<%= id %>" value="<%= value %>" placeholder=" " required
+            class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" />
+        <% } %>
+        <label for="<%= id %>"
+          class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+          <%= label %>
+        </label>
+      </div>
+    <% } %>
+
+    <!-- Title -->
+    <%- floatingInput("title", "Title", "listing[title]", "text", listing.title) %>
+
+    <!-- Description -->
+    <%- floatingInput("description", "Description", "listing[description]", "text", listing.description, true) %>
+
+    <!-- Image -->
+   <div class="relative z-0 w-full group">
+  <input
+    type="file"
+    name="listing[image]"
+    id="imageFiles"
+    multiple
+    accept="image/*"
+    class="block py-2.5 px-0 w-full text-sm text-gray-900 dark:text-white bg-transparent
+           border-0 border-b-2 border-gray-300 dark:border-gray-600 focus:outline-none
+           focus:ring-0 focus:border-blue-600"
+  />
+  <label for="imageFiles"
+    class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform
+           -translate-y-6 scale-75 top-3 origin-[0] z-10 peer-focus:scale-75
+           peer-focus:-translate-y-6">
+    Upload Images
+  </label>
+</div>
+    <!-- Price -->
+    <%- floatingInput("price", "Price", "listing[price]", "number", listing.price) %>
+
+    <!-- Location -->
+    <%- floatingInput("location", "Location", "listing[location]", "text", listing.location) %>
+
+    <!-- Country -->
+    <%- floatingInput("country", "Country", "listing[country]", "text", listing.country) %>
+
+    <!-- Category -->
+    <div class="relative z-0 w-full group">
+  <select name="listing[category]" id="category" required
+    class="block px-0 pt-4 pb-2.5 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-blue-600 peer">
+    <option value="" disabled <%= !listing.category ? 'selected' : '' %>></option>
+    <% categories.forEach(category => { %>
+      <option value="<%= category %>" <%= listing.category === category ? 'selected' : '' %>><%= category %></option>
+    <% }) %>
+  </select>
+  <label for="category"
+    class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 origin-[0] -z-10 peer-focus:scale-75 peer-focus:-translate-y-6 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100">
+    Category
+  </label>
+</div>
+
+    <!-- Coordinates -->
+    <input type="hidden" name="listing[geometry][type]" value="Point">
+
+<div class="flex gap-4">
+  <%- floatingInput("longitude", "Longitude", "listing[geometry][coordinates][]", "number", listing.geometry.coordinates[0]) %>
+  <%- floatingInput("latitude", "Latitude", "listing[geometry][coordinates][]", "number", listing.geometry.coordinates[1]) %>
+</div>
+
+
+    <!-- Opening & Closing -->
+    <div class="flex gap-4">
+      <%- floatingInput("opening", "Opening Time", "listing[opening]", "time", listing.opening) %>
+      <%- floatingInput("closing", "Closing Time", "listing[closing]", "time", listing.closing) %>
+    </div>
+
+    <!-- Submit -->
+    <div class="text-right mt-6">
+      <button type="submit"
+        class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 transition">
+        Update Listing
+      </button>
+    </div>
+  </form>
+</section>

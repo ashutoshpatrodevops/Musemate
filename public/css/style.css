@@ -1,0 +1,25 @@
+@media (max-width: 767px) {
+    .md\:col-span-2 {
+      height: 300px;
+    }
+    .flex.flex-col.gap-4 {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .flex.flex-col.gap-4 > div {
+      width: calc(50% - 8px);
+      height: 200px;
+    }
+  }
+   #map {
+  height: 60vh;         /* Height relative to viewport height */
+  width: 100%;          /* Full width of the parent container */
+  max-width: 100vw;     /* Prevents overflow on smaller devices */
+  margin: 0 auto;       /* Center horizontally (if inside a smaller container) */
+  border-radius: 10px;  /* Optional: Rounded corners for a modern look */
+}
+@media (max-width: 600px) {
+  #map {
+    height: 40vh;
+  }
+}

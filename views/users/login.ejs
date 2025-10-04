@@ -1,0 +1,43 @@
+<% layout("/layouts/boilerplate") %>
+
+<section class="max-w-2xl mx-auto font-medium mt-10 px-6 py-6 bg-white dark:bg-black shadow-xl rounded-xl">
+  <h2 class="text-3xl font-bold mb-8 text-gray-800 dark:text-white text-center">Log In</h2>
+
+  <form action="/login" method="POST" class="space-y-8">
+    
+    <% function floatingInput(id, label, name, type, value = '') { %>
+      <div class="relative z-0 w-full group">
+        <input type="<%= type %>" name="<%= name %>" id="<%= id %>" value="<%= value %>" placeholder=" " required
+          class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-blue-600 peer" />
+
+        <label for="<%= id %>"
+          class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 left-0 origin-[0] -z-10 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+          <%= label %>
+        </label>
+      </div>
+    <% } %>
+
+    <!-- Username (not email) -->
+    <%- floatingInput("username", "Username", "username", "text") %>
+
+    <!-- Password -->
+    <%- floatingInput("password", "Password", "password", "password") %>
+
+    <!-- Submit -->
+    <div class="text-center mt-8">
+      <button type="submit"
+        class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 transition">
+        Log In
+      </button>
+    </div>
+
+    <p class="text-sm text-center text-gray-600 dark:text-gray-400 mt-4">
+      Don’t have an account?
+      <a href="/signup" class="text-blue-500 hover:underline">Sign up</a>
+      &nbsp;|&nbsp;
+      <a href="/forgot-password" class="text-blue-500 hover:underline">Forgot password?</a>
+       &nbsp;|&nbsp;
+       <a class="button google" href="/login/federated/google">Sign in with Google</a>
+    </p>
+  </form>
+</section>

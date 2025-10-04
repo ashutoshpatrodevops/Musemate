@@ -1,0 +1,336 @@
+<nav class="w-full fixed top-0 left-0 z-50 flex justify-center py-8 bg-transparent">
+  <div class="w-full max-w-7xl mx-4 px-6 flex items-center justify-between 
+            bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl 
+            border border-gray-200/50 dark:border-gray-700/50 
+            shadow-lg shadow-gray-900/5 dark:shadow-gray-900/20 rounded-2xl
+            hover:bg-white/80 dark:hover:bg-gray-800/80 transition-all duration-300
+            relative overflow-visible group">
+              
+    <!-- Shine effect (no animation on page load) -->
+    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 dark:via-gray-600/20 to-transparent 
+                transform -skew-x-12 group-hover:translate-x-full 
+                transition-transform duration-700 ease-out will-change-transform"></div>
+
+    <!-- Logo -->
+    <div class="flex items-center py-4 relative z-10">
+      <span class="text-2xl md:text-3xl font-bold text-gray-700 dark:text-gray-200 tracking-wide">MuseMate</span>
+    </div>
+
+    <!-- Desktop Links & Dark Mode Toggle -->
+    <div class="hidden md:flex items-center space-x-4 relative z-10">
+      <!-- Dark Mode Toggle -->
+      <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 border border-gray-200/50 dark:border-gray-600/50">
+        <svg class="w-5 h-5 text-gray-600 dark:text-gray-300 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+        </svg>
+        <svg class="w-5 h-5 text-gray-300 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+        </svg>
+      </button>
+
+      <a href="/listings" class="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 
+                                text-gray-700 dark:text-gray-200 font-medium px-6 py-3 rounded-xl 
+                                shadow-sm hover:shadow-md dark:shadow-gray-900/20
+                                transform hover:-translate-y-0.5 transition-all duration-300
+                                border border-gray-200/50 dark:border-gray-600/50 backdrop-blur-sm">
+        All Listings
+      </a>
+       <% if(!currUser) { %>
+      <a href="/signup" class="bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 
+                                    text-white font-semibold px-8 py-3 rounded-xl 
+                                    shadow-md hover:shadow-lg dark:shadow-blue-900/20
+                                    transform hover:-translate-y-0.5 transition-all duration-300
+                                    border border-blue-600/20 dark:border-blue-700/20 backdrop-blur-sm">
+        Sign Up
+      </a>
+      <a href="/login" class="bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 
+                                    text-white font-semibold px-8 py-3 rounded-xl 
+                                    shadow-md hover:shadow-lg dark:shadow-blue-900/20
+                                    transform hover:-translate-y-0.5 transition-all duration-300
+                                    border border-blue-600/20 dark:border-blue-700/20 backdrop-blur-sm">
+        Log In
+      </a>
+      <% } %>
+       <% if (currUser) { %>
+<!-- ░░ PROFILE DROPDOWN ░░ -->
+<div class="relative inline-block">
+  <!-- Profile Button with Username -->
+  <button id="profileBtn"
+          class="flex items-center space-x-3 px-4 py-2 rounded-full
+                 bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm
+                 hover:bg-white dark:hover:bg-gray-700
+                 border border-gray-200/50 dark:border-gray-600/50
+                 shadow-sm hover:shadow-md dark:shadow-gray-900/20
+                 hover:-translate-y-0.5 transition-all duration-300 group">
+    
+    <!-- Profile Avatar -->
+    <div class="flex items-center justify-center w-9 h-9 rounded-full
+               bg-gradient-to-br from-blue-500 to-blue-600
+               dark:from-blue-600 dark:to-blue-700
+               text-white shadow-sm group-hover:shadow-md
+               group-hover:scale-105 transition-all duration-200">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           class="w-5 h-5"
+           fill="none" viewBox="0 0 24 24" stroke="currentColor"
+           stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a8.25 8.25 0 0115 0" />
+      </svg>
+    </div>
+    
+    <!-- Username -->
+    <span class="text-sm font-medium text-gray-700 dark:text-gray-200 
+                 group-hover:text-gray-900 dark:group-hover:text-white
+                 transition-colors duration-200">
+      <%= currUser.username || currUser.name || 'User' %>
+    </span>
+    
+    <!-- Dropdown Arrow -->
+    <svg class="w-4 h-4 text-gray-400 dark:text-gray-500 
+               group-hover:text-gray-600 dark:group-hover:text-gray-300
+               transition-all duration-200 transform group-hover:rotate-180"
+         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </button>
+
+  <!-- Dropdown Menu -->
+  <div id="profileMenu"
+       class="absolute right-0 mt-3 w-56 bg-white dark:bg-gray-800
+              border border-gray-200 dark:border-gray-700 rounded-xl
+              shadow-xl dark:shadow-gray-900/30 backdrop-blur-sm
+              opacity-0 invisible scale-95 transition-all duration-200 ease-out
+              z-50 overflow-hidden">
+    
+    <!-- Arrow pointer -->
+    <div class="absolute -top-2 right-6 w-4 h-4 bg-white dark:bg-gray-800 
+               border-l border-t border-gray-200 dark:border-gray-700 
+               rotate-45 transform"></div>
+    
+    <!-- User Info Header -->
+    <div class="px-4 py-3 bg-gray-50 dark:bg-gray-700/50 border-b border-gray-200 dark:border-gray-600">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 
+                   dark:from-blue-600 dark:to-blue-700 rounded-full 
+                   flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a8.25 8.25 0 0115 0" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-semibold text-gray-900 dark:text-white truncate">
+            <%= currUser.username || currUser.name || 'User' %>
+          </p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 truncate">
+            <%= currUser.email || 'user@example.com' %>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Menu Items -->
+    <div class="py-2">
+      <!-- Dashboard -->
+      <a href="/dashboard"
+         class="flex items-center px-4 py-3 text-sm text-gray-700 dark:text-gray-200
+                hover:bg-blue-50 dark:hover:bg-blue-900/20 
+                hover:text-blue-600 dark:hover:text-blue-400
+                transition-colors duration-200 group">
+        <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-lg 
+                   flex items-center justify-center mr-3
+                   group-hover:bg-blue-200 dark:group-hover:bg-blue-800/40
+                   transition-colors duration-200">
+          <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-medium">Dashboard</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400">View your overview</div>
+        </div>
+      </a>
+      
+      <!-- Settings -->
+      <a href="/listings/new"
+         class="flex items-center px-4 py-3 text-sm text-gray-700 dark:text-gray-200
+                hover:bg-gray-50 dark:hover:bg-gray-700/50
+                transition-colors duration-200 group">
+        <div class="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded-lg 
+                   flex items-center justify-center mr-3
+                   group-hover:bg-gray-200 dark:group-hover:bg-gray-600
+                   transition-colors duration-200">
+          <svg class="w-4 h-4 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-medium">Add New Museum</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400">Add your Museum</div>
+        </div>
+      </a>
+      
+      <!-- Divider -->
+      <div class="border-t border-gray-200 dark:border-gray-600 my-2"></div>
+      
+      <!-- Logout -->
+      <a href="/logout"
+         class="flex items-center px-4 py-3 text-sm text-gray-700 dark:text-gray-200
+                hover:bg-red-50 dark:hover:bg-red-900/20 
+                hover:text-red-600 dark:hover:text-red-400
+                transition-colors duration-200 group">
+        <div class="w-8 h-8 bg-red-100 dark:bg-red-900/30 rounded-lg 
+                   flex items-center justify-center mr-3
+                   group-hover:bg-red-200 dark:group-hover:bg-red-800/40
+                   transition-colors duration-200">
+          <svg class="w-4 h-4 text-red-600 dark:text-red-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5-5-5zm-6-4H4a2 2 0 00-2 2v14a2 2 0 002 2h7v-2H4V5h7V3z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-medium">Sign Out</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400">End your session</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const btn  = document.getElementById('profileBtn');
+  const menu = document.getElementById('profileMenu');
+  if (!btn || !menu) return;
+
+  let open = false;
+  const show = () => {
+    menu.classList.remove('opacity-0', 'invisible', 'scale-95');
+    menu.classList.add('opacity-100', 'visible', 'scale-100');
+    open = true;
+  };
+  const hide = () => {
+    menu.classList.remove('opacity-100', 'visible', 'scale-100');
+    menu.classList.add('opacity-0', 'invisible', 'scale-95');
+    open = false;
+  };
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    open ? hide() : show();
+  });
+
+  document.addEventListener('click', e => {
+    if (open && !btn.contains(e.target) && !menu.contains(e.target)) hide();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && open) hide();
+  });
+});
+</script>
+<% } %>
+
+    </div>
+
+    <!-- Mobile Toggle Buttons -->
+    <div class="md:hidden flex items-center space-x-2 relative z-10">
+      <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 border border-gray-200/50 dark:border-gray-600/50">
+        <svg class="w-5 h-5 text-gray-600 dark:text-gray-300 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+        </svg>
+        <svg class="w-5 h-5 text-gray-300 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+        </svg>
+      </button>
+
+      <button onclick="toggleMobileMenu()" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 border border-gray-200/50 dark:border-gray-600/50">
+        <svg class="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <!-- Mobile Menu -->
+<div id="mobileMenu" class="fixed inset-x-0 top-24 mx-4 z-40 hidden">
+  <div class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl 
+              border border-gray-200/50 dark:border-gray-700/50 
+              shadow-xl shadow-gray-900/10 dark:shadow-gray-900/30 rounded-2xl p-6
+              transform transition-all duration-300 ease-out">
+    <div class="flex flex-col space-y-4">
+
+      <!-- Authenticated User: Show Profile and Menu -->
+      <% if(currUser) { %>
+      <!-- Mini profile header (optional) -->
+      <div class="flex items-center space-x-3 px-2 py-2 bg-gray-50 dark:bg-gray-700/50 rounded-xl border border-gray-200 dark:border-gray-700">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 dark:from-blue-600 dark:to-blue-700 rounded-full flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a8.25 8.25 0 0115 0" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-gray-900 dark:text-white"><%= currUser.username || currUser.name || 'User' %></div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 truncate"><%= currUser.email || 'user@example.com' %></div>
+        </div>
+      </div>
+
+      <!-- User-specific mobile links -->
+      <a href="/dashboard" class="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-medium px-6 py-3 rounded-xl border border-gray-200/50 dark:border-gray-600/50 shadow-sm text-center">Dashboard</a>
+      <a href="/listings/new" class="bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 text-white font-semibold px-8 py-3 rounded-xl shadow-md border border-blue-600/20 dark:border-blue-700/20 text-center">Add New Museum</a>
+      <a href="/listings" class="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-medium px-6 py-3 rounded-xl border border-gray-200/50 dark:border-gray-600/50 shadow-sm text-center">All Listings</a>
+      <!-- Separator -->
+      <div class="border-t border-gray-200 dark:border-gray-700 my-2"></div>
+      <a href="/logout" class="bg-red-100 dark:bg-red-700 hover:bg-red-200 dark:hover:bg-red-800 text-red-700 dark:text-red-200 font-semibold px-8 py-3 rounded-xl shadow-md border border-red-600/20 dark:border-red-700/20 text-center">Sign Out</a>
+      <% } %>
+
+      <!-- Not Logged In: Basic Menu -->
+      <% if(!currUser) { %>
+      <a href="/listings" class="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-medium px-6 py-3 rounded-xl border border-gray-200/50 dark:border-gray-600/50 shadow-sm text-center">All Listings</a>
+      <a href="/listings/new" class="bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 text-white font-semibold px-8 py-3 rounded-xl shadow-md border border-blue-600/20 dark:border-blue-700/20 text-center">Add New Listing</a>
+      <a href="/signup" class="bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 text-white font-semibold px-8 py-3 rounded-xl shadow-md border border-blue-600/20 dark:border-blue-700/20 text-center">Sign Up</a>
+      <a href="/login" class="bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 text-white font-semibold px-8 py-3 rounded-xl shadow-md border border-blue-600/20 dark:border-blue-700/20 text-center">Log in</a>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+</nav>
+
+<script>
+  // Dark mode toggle
+  function toggleDarkMode() {
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'));
+  }
+
+  // Apply dark mode on page load based on saved preference
+  document.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.documentElement.classList.add('dark');
+    }
+  });
+  // Mobile menu toggle
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('hidden');
+  }
+
+  // Close mobile menu on outside click
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('mobileMenu');
+    const isToggle = e.target.closest('button');
+    if (!menu.contains(e.target) && !isToggle) {    
+      menu.classList.add('hidden');
+    }
+  });
+
+  // Close menu on resize to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+  });
+</script>
